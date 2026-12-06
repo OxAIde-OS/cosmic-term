@@ -1476,14 +1476,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cosmic-settings-daemon-zbus"
-version = "1.0.0"
-source = "git+https://github.com/pop-os/dbus-settings-bindings#6ccc9fbf034220f0142bc907a7d7513b49aba0e1"
-dependencies = [
- "zbus 6.2.1",
-]
-
-[[package]]
 name = "cosmic-term"
 version = "1.11.0"
 dependencies = [
@@ -6838,14 +6830,6 @@ dependencies = [
  "skrifa 0.44.0",
  "yazi",
  "zeno",
-]
-
-[[package]]
-name = "switcheroo-control-zbus"
-version = "1.0.0"
-source = "git+https://github.com/pop-os/dbus-settings-bindings#6ccc9fbf034220f0142bc907a7d7513b49aba0e1"
-dependencies = [
- "zbus 6.2.1",
 ]
 
 [[package]]
