@@ -96,3 +96,6 @@ wayland-sys = { git = "https://github.com/jackpot51/wayland-rs.git", branch = "r
 
 [patch."https://github.com/jackpot51/trash-rs.git"]
 trash = { git = "https://github.com/Byron/trash-rs.git" }
+
+[patch."https://github.com/pop-os/cosmic-files.git"]
+cosmic-files = { git = "https://github.com/OxAIde-OS/cosmic-files.git", branch = "redox-wayland-feb" }
