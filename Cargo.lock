@@ -1474,58 +1474,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cosmic-files"
-version = "1.0.7"
-source = "git+https://github.com/pop-os/cosmic-files.git#f1a8e4ea192ce82b848f947e776935081b460379"
-dependencies = [
- "anyhow",
- "chrono",
- "compio",
- "cosmic-client-toolkit",
- "dirs 6.0.0",
- "env_logger",
- "flate2",
- "fork 0.6.0",
- "glob",
- "i18n-embed",
- "i18n-embed-fl",
- "icu",
- "ignore",
- "image",
- "jxl-oxide",
- "libc",
- "libcosmic",
- "log",
- "md-5",
- "mime_guess",
- "notify-debouncer-full",
- "num_cpus",
- "open",
- "ordermap",
- "paste",
- "png 0.18.1",
- "procfs",
- "recently-used-xbel",
- "regex",
- "rust-embed",
- "rustc-hash 2.1.1",
- "serde",
- "shlex",
- "slotmap",
- "tar",
- "tempfile",
- "tokio",
- "trash",
- "url",
- "uzers",
- "walkdir",
- "wayland-client",
- "xdg-mime",
- "xdgen",
- "zip",
-]
-
-[[package]]
 name = "cosmic-freedesktop-icons"
 version = "0.4.0"
 source = "git+https://github.com/pop-os/freedesktop-icons#7a61a704f6d1ec41f71cbe766e3cc484858523fa"
