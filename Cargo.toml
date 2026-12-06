@@ -99,3 +99,6 @@ trash = { git = "https://github.com/Byron/trash-rs.git" }
 
 [patch."https://github.com/pop-os/cosmic-files.git"]
 cosmic-files = { path = "vendor/cosmic-files" }
+
+[patch.crates-io.alacritty_terminal]
+path = "vendor/alacritty_terminal"
