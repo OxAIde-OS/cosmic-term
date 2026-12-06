@@ -4706,6 +4706,7 @@ impl Tab {
                 vertical_alignment: Vertical::Top,
                 shaping: text::Shaping::default(),
                 wrapping: text::Wrapping::None,
+                ellipsize: text::Ellipsize::default(),
             };
             graphics::text::Paragraph::with_text(text)
                 .min_bounds()
