@@ -71,3 +71,25 @@ debug = true
 # libcosmic = { path = "../libcosmic" }
 # cosmic-config = { path = "../libcosmic/cosmic-config" }
 # cosmic-theme = { path = "../libcosmic/cosmic-theme" }
+
+# --- Redox / SP3 (old-tracker#21): Wayland client of cosmic-comp (same patch set as cosmic-applets) ---
+[patch."https://github.com/pop-os/libcosmic"]
+libcosmic = { git = "https://github.com/jackpot51/libcosmic", rev = "8c5f2d3a7405fb66e20479db04a5b4ee2a72561c" }
+cosmic-config = { git = "https://github.com/jackpot51/libcosmic", rev = "8c5f2d3a7405fb66e20479db04a5b4ee2a72561c" }
+
+[patch."https://github.com/pop-os/winit"]
+winit = { git = "https://github.com/jackpot51/winit", branch = "redox-wayland-pop" }
+
+[patch.crates-io]
+calloop-wayland-source = { path = "vendor/calloop-wayland-source" }
+rustix = { git = "https://github.com/bytecodealliance/rustix.git" }
+zbus = { git = "https://github.com/jackpot51/zbus.git", branch = "redox" }
+wayland-backend = { git = "https://github.com/jackpot51/wayland-rs.git", branch = "redox" }
+wayland-client = { git = "https://github.com/jackpot51/wayland-rs.git", branch = "redox" }
+wayland-cursor = { git = "https://github.com/jackpot51/wayland-rs.git", branch = "redox" }
+wayland-egl = { git = "https://github.com/jackpot51/wayland-rs.git", branch = "redox" }
+wayland-protocols = { git = "https://github.com/jackpot51/wayland-rs.git", branch = "redox" }
+wayland-protocols-misc = { git = "https://github.com/jackpot51/wayland-rs.git", branch = "redox" }
+wayland-protocols-wlr = { git = "https://github.com/jackpot51/wayland-rs.git", branch = "redox" }
+wayland-server = { git = "https://github.com/jackpot51/wayland-rs.git", branch = "redox" }
+wayland-sys = { git = "https://github.com/jackpot51/wayland-rs.git", branch = "redox" }
