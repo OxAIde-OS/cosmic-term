@@ -91,7 +91,26 @@ pub fn icon_cache_get(name: &'static str, size: u16) -> widget::icon::Icon {
 
 /// Runs application with these settings
 #[rustfmt::skip]
+/// SP3 startup trace (#20): SP3_TRACE=1 prints milliseconds since main() for the startup stages to stderr.
+mod sp3t {
+    use std::sync::OnceLock;
+    use std::time::Instant;
+    static START: OnceLock<Instant> = OnceLock::new();
+    static ON: OnceLock<bool> = OnceLock::new();
+    pub fn start() {
+        START.get_or_init(Instant::now);
+    }
+    pub fn t(label: &str) {
+        if *ON.get_or_init(|| std::env::var_os("SP3_TRACE").is_some()) {
+            let ms = START.get_or_init(Instant::now).elapsed().as_secs_f64() * 1000.0;
+            eprintln!("SP3T +{ms:.0} ms {label}");
+        }
+    }
+}
+
 fn main() -> Result<(), Box<dyn Error>> {
+    sp3t::start();
+    sp3t::t("main");
     let raw_args = RawArgs::from_args();
     let mut cursor = raw_args.cursor();
 
@@ -157,7 +176,9 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
     }
 
+    sp3t::t("args parsed");
     localize::localize();
+    sp3t::t("localized");
 
     let (config_handler, config) = match cosmic_config::Config::new(App::APP_ID, CONFIG_VERSION) {
         Ok(config_handler) => {
@@ -176,6 +197,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
     };
 
+    sp3t::t("config loaded");
     let shortcuts_config = shortcuts::ShortcutsConfig::new(config.shortcuts_custom.clone());
 
     let shell = if let Some(shell_program) = shell_program_opt {
@@ -213,6 +235,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     };
 
     // Run the cosmic app
+    sp3t::t("before cosmic::app::run");
     cosmic::app::run::<App>(settings, flags)?;
 
     Ok(())
@@ -1657,6 +1680,7 @@ impl Application for App {
 
     /// Creates the application, and optionally emits command on initialize.
     fn init(mut core: Core, flags: Self::Flags) -> (Self, Task<Self::Message>) {
+        sp3t::t("App::init start");
         core.window.content_container = false;
         core.window.show_headerbar = flags.config.show_headerbar;
 
@@ -1669,6 +1693,7 @@ impl Application for App {
                 .set_monospace_family(&flags.config.font_name);
         }
 
+        sp3t::t("init: font system ready");
         let app_themes = vec![fl!("match-desktop"), fl!("dark"), fl!("light")];
 
         let font_name_faces_map = {
@@ -1842,6 +1867,7 @@ impl Application for App {
 
         app.set_curr_font_weights_and_stretches();
         let command = Task::batch([app.update_config(), app.update_title(None)]);
+        sp3t::t("App::init done");
 
         (app, command)
     }
@@ -1887,6 +1913,15 @@ impl Application for App {
 
     /// Handle application events here.
     fn update(&mut self, message: Self::Message) -> Task<Self::Message> {
+        {
+            static N: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+            let n = N.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            if n < 40 {
+                let mut d = format!("{:?}", message);
+                d.truncate(60);
+                sp3t::t(&format!("update #{n} {d}"));
+            }
+        }
         // Helper for updating config values efficiently
         macro_rules! config_set {
             ($name: ident, $value: expr) => {
@@ -3245,6 +3280,13 @@ impl Application for App {
 
     /// Creates a view after each update.
     fn view(&self) -> Element<'_, Self::Message> {
+        {
+            static FIRST: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+            let n = FIRST.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            if n < 3 {
+                sp3t::t("view()");
+            }
+        }
         let cosmic_theme::Spacing { space_xxs, .. } = self.core().system_theme().cosmic().spacing;
 
         let pane_grid = PaneGrid::new(&self.pane_model.panes, |pane, tab_model, _is_maximized| {
