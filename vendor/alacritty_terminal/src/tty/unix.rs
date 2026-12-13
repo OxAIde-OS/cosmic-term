@@ -273,6 +273,20 @@ pub fn from_fd(config: &Options, window_id: u64, master: OwnedFd, slave: OwnedFd
 
             set_controlling_terminal(slave_fd);
             sp3_mark(b"child: ctty done\n");
+            if sp3_log_fd >= 0 {
+                // #20: bash reports "no job control ... Bad file number": what do tcgetpgrp/getpgrp/getsid say here?
+                for fd in [0, 1, 2, slave_fd] {
+                    let r = libc::tcgetpgrp(fd);
+                    let e = std::io::Error::last_os_error().raw_os_error().unwrap_or(-1);
+                    let msg = format!(
+                        "child: fd {fd}: tcgetpgrp {r} errno {e}; getpgrp {} getsid {} pid {}\n",
+                        libc::getpgrp(),
+                        libc::getsid(0),
+                        libc::getpid()
+                    );
+                    sp3_mark(msg.as_bytes());
+                }
+            }
 
             // No longer need slave/master fds.
             libc::close(slave_fd);
