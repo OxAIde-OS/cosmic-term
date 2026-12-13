@@ -279,9 +279,8 @@ pub fn from_fd(config: &Options, window_id: u64, master: OwnedFd, slave: OwnedFd
                     let r = libc::tcgetpgrp(fd);
                     let e = std::io::Error::last_os_error().raw_os_error().unwrap_or(-1);
                     let msg = format!(
-                        "child: fd {fd}: tcgetpgrp {r} errno {e}; getpgrp {} getsid {} pid {}\n",
+                        "child: fd {fd}: tcgetpgrp {r} errno {e}; getpgrp {} pid {}\n",
                         libc::getpgrp(),
-                        libc::getsid(0),
                         libc::getpid()
                     );
                     sp3_mark(msg.as_bytes());
