@@ -103,7 +103,9 @@ mod sp3t {
     pub fn t(label: &str) {
         if *ON.get_or_init(|| std::env::var_os("SP3_TRACE").is_some()) {
             let ms = START.get_or_init(Instant::now).elapsed().as_secs_f64() * 1000.0;
-            eprintln!("SP3T +{ms:.0} ms {label}");
+            let wall = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
+            let (sec, milli) = ((wall / 1000) % 86400, wall % 1000);
+            eprintln!("SP3T +{ms:.0} ms (utc {:02}:{:02}:{:02}.{milli:03}) {label}", sec / 3600, (sec / 60) % 60, sec % 60);
         }
     }
 }
@@ -1916,7 +1918,7 @@ impl Application for App {
         {
             static N: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
             let n = N.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-            if n < 40 {
+            if n < 120 {
                 let mut d = format!("{:?}", message);
                 d.truncate(60);
                 sp3t::t(&format!("update #{n} {d}"));
@@ -3283,7 +3285,7 @@ impl Application for App {
         {
             static FIRST: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
             let n = FIRST.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-            if n < 3 {
+            if n < 6 {
                 sp3t::t("view()");
             }
         }
