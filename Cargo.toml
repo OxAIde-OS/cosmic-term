@@ -74,8 +74,8 @@ debug = true
 
 # --- Redox / SP3 (old-tracker#21): Wayland client of cosmic-comp (same patch set as cosmic-applets) ---
 [patch."https://github.com/pop-os/libcosmic"]
-libcosmic = { git = "https://github.com/jackpot51/libcosmic", rev = "8c5f2d3a7405fb66e20479db04a5b4ee2a72561c" }
-cosmic-config = { git = "https://github.com/jackpot51/libcosmic", rev = "8c5f2d3a7405fb66e20479db04a5b4ee2a72561c" }
+libcosmic = { git = "https://github.com/OxAIde-OS/libcosmic", rev = "ae50d2322eeda7b8b5e81dd04187db6c86500301" }
+cosmic-config = { git = "https://github.com/OxAIde-OS/libcosmic", rev = "ae50d2322eeda7b8b5e81dd04187db6c86500301" }
 
 [patch."https://github.com/pop-os/winit"]
 winit = { git = "https://github.com/jackpot51/winit", branch = "redox-wayland-pop" }
